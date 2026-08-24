@@ -1,50 +1,50 @@
-# Welcome to your Expo app 👋
+# Camera Lucida
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Camera Lucida is a focused drawing and tracing tool for iPhone. It shows the rear camera and lets you place a reference photo over the live view.
 
-## Get started
+The reference photo can be moved, pinched to zoom, changed to grayscale, and faded with the opacity control. The app has no accounts, social features, editor, or gallery.
 
-1. Install dependencies
+## Build the offline app
 
-   ```bash
-   npm install
-   ```
+Install the dependencies once.
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Create the deployable web app.
 
-## Learn more
+```powershell
+npm run build:web
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+The completed app will be in the `dist` folder. The build includes the service worker and all files needed to run offline.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Put it online for free
 
-## Join the community
+The app needs an HTTPS address once so iPhone can grant camera access and install it. Cloudflare Pages can host these static files on its free plan.
 
-Join our community of developers creating universal apps.
+1. Create or sign in to a free Cloudflare account.
+2. Open **Workers & Pages**.
+3. Choose **Create application**, then **Get started**, then **Drag and drop your files**.
+4. Enter `camera-lucida` as the project name.
+5. Drag the entire `dist` folder into the upload area and deploy it.
+6. Open the new `pages.dev` address on the iPhone in Safari.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Install it on the iPhone
+
+1. In Safari, tap the Share button.
+2. Tap **Add to Home Screen**.
+3. Keep the name **Camera Lucida**, then tap **Add**.
+4. Open the new Home Screen icon while online once and allow camera access.
+5. Close the app, turn on Airplane Mode, and open it again to confirm the offline copy is ready.
+
+After that check succeeds, Camera Lucida opens from its icon without Expo Go and works without Wi-Fi or cellular service. The reference photo still comes from the iPhone Photos library.
+
+## Development checks
+
+```powershell
+npx tsc --noEmit
+npm run lint
+npm run build:web
+```
